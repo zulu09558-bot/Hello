@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do you love me?</title>
+    <style>
+        body {
+            background-color: #fce4ec; /* ပန်းရောင် နောက်ခံ */
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; 
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 90%;
+            position: relative;
+        }
+        img {
+            width: 200px; /* ပုံဆိုဒ် */
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #d81b60;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        .btn-group {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+        #yesBtn {
+            background-color: #4CAF50; /* အစိမ်းရောင် */
+            color: white;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        #yesBtn:hover {
+            transform: scale(1.1);
+        }
+        #noBtn {
+            background-color: #f44336; /* အနီရောင် */
+            color: white;
+            position: absolute; /* ထွက်ပြေးဖို့အတွက် */
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+        }
+        /* အဖြေပေါ်လာရင် ပြမယ့် စာသားပုံစံ */
+        .hidden {
+            display: none;
+        }
+        .answer-text {
+            color: #d81b60;
+            font-size: 28px;
+            font-weight: bold;
+            animation: popIn 0.5s ease;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="mainImage" src="https://drive.google.com/uc?export=view&id=1lnjcACIs87TDT-A6L-gL475qmmYy7Im7" alt="Food Image">
+        
+        <h1 id="question">ဒီမုန့်လေးစားချင်လိုက်တာ၊ ဝယ်ကျွေးပါလား</h1>
+        
+        <div class="btn-group">
+            <button id="yesBtn">ဝယ်ကျွေးမှာပေါ့</button>
+            <button id="noBtn">မဝယ်ကျွေးပါဘူး</button>
+        </div>
+        
+        <div id="successMessage" class="hidden">
+            <h1 class="answer-text">ဝယ်ကျွေးရမှာပေါ့ ❤️</h1>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const question = document.getElementById('question');
+        const btnGroup = document.querySelector('.btn-group');
+        const successMessage = document.getElementById('successMessage');
+
+        // No ခလုတ်ကို Mouse တင်လိုက်ရင် (သို့) ဖုန်းနဲ့နှိပ်ရင် ထွက်ပြေးမယ့် function
+        function moveButton() {
+            // မျက်နှာပြင် အကျယ်အဝန်းကို ယူမယ်
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+            noBtn.style.position = 'fixed'; // နေရာရွှေ့ဖို့ fixed ပြောင်းလိုက်မယ်
+        }
+
+        noBtn.addEventListener('mouseover', moveButton); // ကွန်ပျူတာအတွက်
+        noBtn.addEventListener('click', moveButton);     // ဖုန်းအတွက် (တစ်ခါတလေ touch မှာ mouseover မမိလို့)
+
+        // Yes ခလုတ် နှိပ်လိုက်ရင် ဖြစ်မယ့် function
+        yesBtn.addEventListener('click', () => {
+            // မေးခွန်းနဲ့ ခလုတ်တွေကို ဖျောက်မယ်
+            question.style.display = 'none';
+            btnGroup.style.display = 'none';
+            noBtn.style.display = 'none'; // No ခလုတ်ပါ လုံးဝဖျောက်မယ်
+
+            // အဖြေစာသားကို ဖော်မယ်
+            successMessage.classList.remove('hidden');
+        });
+    </script>
+
+</body>
+</html>
